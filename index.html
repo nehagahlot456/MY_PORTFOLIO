@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neha Gahlot — Software Developer</title>
+  <meta name="description" content="Neha Gahlot — Software Developer at Sheeraj Codeworks. B.Tech CSE (AI & ML). Python, JavaScript, SQL, Data Analytics and AI projects." />
+  <meta name="theme-color" content="#060807" />
+  <script>
+    /* set theme before first paint (no flash) */
+    try {
+      var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%23b48cff'/><stop offset='.5' stop-color='%23c8ff3d'/><stop offset='1' stop-color='%232ef2c9'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='%230b0908'/><text x='50' y='66' font-family='Arial Black,sans-serif' font-size='44' text-anchor='middle' fill='url(%23g)'>NG</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ PRELOADER (cinematic opening) ============ -->
+  <div id="loader" aria-hidden="true">
+    <div class="lb lb-top"></div>
+    <div class="lb lb-bottom"></div>
+    <div class="loader-inner">
+      <p class="loader-kicker">A <span>Neha Gahlot</span> Production</p>
+      <div class="ld-stage" id="ldStage">
+        <div class="ld-word">
+          <span class="ld-depth" style="--d:6">NEHA</span>
+          <span class="ld-depth" style="--d:5">NEHA</span>
+          <span class="ld-depth" style="--d:4">NEHA</span>
+          <span class="ld-depth" style="--d:3">NEHA</span>
+          <span class="ld-depth" style="--d:2">NEHA</span>
+          <span class="ld-depth" style="--d:1">NEHA</span>
+          <span class="ld-outline">NEHA</span>
+          <span class="ld-fill f2" id="ldFill2">NEHA</span>
+          <span class="ld-fill f1" id="ldFill1">NEHA</span>
+        </div>
+        <div class="ld-floor"></div>
+      </div>
+      <div class="ld-meta mono"><span id="loadSub">BOOTING NEHA.OS</span><span class="ld-pct"><span id="loadNum">0</span>%</span></div>
+      <div class="loader-bar"><i id="loadBar"></i></div>
+    </div>
+  </div>
+
+  <!-- ============ GLOBAL LAYERS ============ -->
+  <canvas id="silk" aria-hidden="true"></canvas>
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"><span></span></div>
+
+  <!-- Cinematic HUD -->
+  <div class="hud" aria-hidden="true">
+    <div class="hud-tl mono"><i class="rec"></i> REC <span id="timecode">00:00:00:00</span></div>
+    <div class="hud-tr mono">SCENE <span id="sceneNum">00</span> / 08</div>
+    <div class="hud-bl mono"><span id="sceneName">THE OPENING</span></div>
+    <div class="hud-br mono">ISO 800 · 24FPS · 2.39:1</div>
+    <div class="hud-progress"><i id="progress"></i></div>
+  </div>
+
+  <!-- ============ PULL ROPE — theme switch ============ -->
+  <div class="rope" id="rope">
+    <!-- braided cord -->
+    <svg class="rope-svg" width="80" height="400" aria-hidden="true">
+      <path class="cord-shadow" d="M40 0 L40 130" />
+      <path class="cord" d="M40 0 L40 130" />
+      <path class="cord-twist" d="M40 0 L40 130" />
+      <path class="cord-shine" d="M40 0 L40 130" />
+    </svg>
+    <!-- ceiling mount -->
+    <span class="rope-mount" aria-hidden="true"><i></i></span>
+
+    <!-- 3D coin pull: moon on one face, sun on the other -->
+    <button class="rope-handle" id="ropeHandle" role="switch" aria-checked="false" aria-label="Pull to switch light / dark mode">
+      <span class="halo" aria-hidden="true"></span>
+      <span class="collar" aria-hidden="true"></span>
+      <span class="coin" id="ropeCoin" aria-hidden="true">
+        <span class="edge" style="--z:-3px"></span>
+        <span class="edge" style="--z:-2px"></span>
+        <span class="edge" style="--z:-1px"></span>
+        <span class="edge" style="--z:0px"></span>
+        <span class="edge" style="--z:1px"></span>
+        <span class="edge" style="--z:2px"></span>
+        <span class="edge" style="--z:3px"></span>
+        <span class="face front">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><circle cx="17.5" cy="5" r="1" /><circle cx="20" cy="8.5" r=".6" /></svg>
+        </span>
+        <span class="face back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </span>
+      </span>
+    </button>
+
+    <span class="rope-hint" id="ropeHint" aria-hidden="true">
+      <span>pull me</span>
+      <svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 34 C 20 36, 40 30, 52 10" /><path d="M44 12 L53 8 L54 18" /></svg>
+    </span>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#hero" class="logo magnetic" aria-label="Home">
+      <span class="logo-mark">NG</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Journey</a>
+      <a href="#projects">Work</a>
+      <a href="#commits">Commits</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="term-btn magnetic" id="openTerm" aria-label="Open terminal">
+      <span class="mono">&gt;_</span> <span class="term-btn-label">NehaOS</span> <kbd>Ctrl K</kbd>
+    </button>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== 00 HERO ===== -->
+    <section id="hero" class="section hero" data-shape="0" data-scene="00" data-name="THE OPENING">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker mono reveal"><span class="dot-live"></span> Currently building at Sheeraj Codeworks</p>
+          <p class="hero-hello reveal">Hello, I'm <span class="wave">👋</span></p>
+          <h1 class="hero-name" aria-label="Neha Gahlot">
+            <span class="line first"><span class="split">Neha</span></span>
+            <span class="line last"><span class="split">Gahlot</span></span>
+          </h1>
+          <p class="hero-role">
+            <span class="role-pre">I work as a</span>
+            <span><span id="roleText" class="role-word">Software Developer</span><span class="caret">|</span></span>
+          </p>
+          <p class="hero-desc reveal">I turn data and code into experiences that feel alive: AI tools, analytics dashboards and the web in between.</p>
+          <div class="hero-cta reveal">
+            <a href="#projects" class="btn btn-primary magnetic"><span>Watch the work</span><i>→</i></a>
+            <a href="#contact" class="btn btn-ghost magnetic"><span>Say hello</span></a>
+          </div>
+          <ul class="hero-stats reveal">
+            <li><b data-count="7">0</b><span>Projects</span></li>
+            <li><b data-count="24">0</b><span>Commits</span></li>
+            <li><b data-count="3">0</b><span>Roles</span></li>
+            <li><b data-count="1">0</b><span>Certification</span></li>
+          </ul>
+        </div>
+
+        <!-- Photo: put your picture at images/neha.jpg -->
+        <div class="hero-photo tilt" id="heroPhoto">
+          <div class="photo-dash"></div>
+          <div class="photo-ring"></div>
+          <div class="photo-blob">
+            <div class="photo-fallback"><b>NG</b></div>
+            <img src="images/neha.jpg" alt="Neha Gahlot" onerror="this.remove()" />
+          </div>
+          <div class="orbit" aria-hidden="true">
+            <div class="o" style="--ang:-30deg;--r:235px"><span><i>🐍 Python</i></span></div>
+            <div class="o" style="--ang:60deg;--r:235px"><span><i>⛁ SQL</i></span></div>
+            <div class="o" style="--ang:150deg;--r:235px"><span><i>JS { }</i></span></div>
+            <div class="o" style="--ang:240deg;--r:235px"><span><i>📊 Tableau</i></span></div>
+          </div>
+          <div class="photo-badge">
+            <span class="pb-ico">💻</span>
+            <span><b>Software Developer</b><small>@ Sheeraj Codeworks</small></span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue mono" aria-hidden="true"><span>SCROLL TO ROLL</span><i></i></div>
+    </section>
+
+    <!-- ===== INTERLUDE: the 3D "Press a Key" keyboard ===== -->
+    <section id="stack" class="stack" aria-label="Programming languages and tools">
+      <div class="container">
+        <header class="stack-head">
+          <span class="chapter-no mono">INTERLUDE · THE STACK</span>
+          <h2 class="stack-title">Press a <em>key.</em></h2>
+          <p class="stack-sub">Every key is a language I speak. Click one, or type its letter on <b>your</b> keyboard: <kbd>P</kbd> <kbd>J</kbd> <kbd>S</kbd> …</p>
+        </header>
+
+        <div class="kb-scene" id="kbScene">
+          <!-- floating code monitor -->
+          <div class="monitor" id="monitor">
+            <div class="mon-bar">
+              <i></i><i></i><i></i>
+              <span class="mon-file mono" id="monFile">neha.py</span>
+              <span class="mon-lang mono" id="monLang">PYTHON</span>
+            </div>
+            <pre class="mon-code mono" id="monCode" aria-live="polite"></pre>
+            <div class="mon-out mono" id="monOut"></div>
+          </div>
+          <div class="beam" aria-hidden="true"></div>
+
+          <!-- 3D keyboard -->
+          <div class="keyboard" id="keyboard">
+            <div class="kb-top mono" aria-hidden="true"><span><i class="led"></i> NG-MECH · 12 KEYS</span><span>HOT-SWAPPABLE SKILLS</span></div>
+            <div class="kb-grid" id="kbGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 01 ABOUT ===== -->
+    <section id="about" class="section" data-shape="1" data-scene="01" data-name="THE ORIGIN">
+      <div class="container">
+        <header class="chapter">
+          <span class="chapter-no mono">CHAPTER 01</span>
+          <h2 class="chapter-title scramble" data-text="The Origin">The Origin</h2>
+        </header>
+        <div class="about-grid">
+          <div class="about-text">
+            <p class="big-quote" id="objective">Detail-oriented B.Tech (AIML) student aiming for a Data Analyst role, with skills in Python, data visualization, and SQL, while leveraging software engineering principles to develop efficient and data-driven solutions.</p>
+            <p class="about-note reveal">Today I work as a <b>Software Developer at Sheeraj Codeworks Private Limited</b>. My background spans machine learning, NLP, voice AI and analytics dashboards.</p>
+          </div>
+          <div class="edu">
+            <h3 class="mono edu-head">EDUCATION</h3>
+            <article class="glass edu-card reveal tilt">
+              <span class="edu-year mono">2022 — 2026</span>
+              <h4>Bachelor of Technology in Computer Science &amp; Engineering</h4>
+              <p>Specialization in Artificial Intelligence and Machine Learning</p>
+              <span class="tag">DPGITM</span>
+            </article>
+            <article class="glass edu-card reveal tilt">
+              <span class="edu-year mono">2022</span>
+              <h4>XII Passed</h4>
+              <p>SH. S.N. Sidheshwar Sr. Sec. Public School</p>
+              <span class="tag">77%</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 SKILLS ===== -->
+    <section id="skills" class="section" data-shape="2" data-scene="02" data-name="THE ARSENAL">
+      <div class="container">
+        <header class="chapter">
+          <span class="chapter-no mono">CHAPTER 02</span>
+          <h2 class="chapter-title scramble" data-text="The Arsenal">The Arsenal</h2>
+          <p class="chapter-sub">Drag the orb. Every skill is in orbit.</p>
+        </header>
+        <div class="skills-grid">
+          <div class="orb-wrap">
+            <div class="orb" id="orb" aria-label="Skills sphere"></div>
+            <div class="orb-glow"></div>
+          </div>
+          <div class="skill-cats">
+            <article class="glass skill-cat reveal">
+              <div class="cat-head"><span class="cat-ico">⌘</span><h4>Programming Languages</h4></div>
+              <div class="chips"><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            </article>
+            <article class="glass skill-cat reveal">
+              <div class="cat-head"><span class="cat-ico">◧</span><h4>Data Visualization</h4></div>
+              <div class="chips"><span>Tableau</span><span>MS Excel</span><span>Matplotlib</span><span>Seaborn</span></div>
+            </article>
+            <article class="glass skill-cat reveal">
+              <div class="cat-head"><span class="cat-ico">⛁</span><h4>Database</h4></div>
+              <div class="chips"><span>MySQL</span><span>SQL</span></div>
+            </article>
+            <article class="glass skill-cat reveal">
+              <div class="cat-head"><span class="cat-ico">✺</span><h4>AI / ML</h4></div>
+              <div class="chips"><span>NumPy</span><span>Pandas</span><span>Machine Learning</span><span>NLP</span><span>Collaborative Filtering</span></div>
+            </article>
+            <article class="glass skill-cat reveal">
+              <div class="cat-head"><span class="cat-ico">⚙</span><h4>Frameworks &amp; Tools</h4></div>
+              <div class="chips"><span>Flask</span><span>Streamlit</span><span>Tkinter</span><span>Pygame</span><span>Deepgram</span><span>Ollama</span><span>ElevenLabs</span><span>Git</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 EXPERIENCE ===== -->
+    <section id="experience" class="section" data-shape="3" data-scene="03" data-name="THE JOURNEY">
+      <div class="container">
+        <header class="chapter">
+          <span class="chapter-no mono">CHAPTER 03</span>
+          <h2 class="chapter-title scramble" data-text="The Journey">The Journey</h2>
+        </header>
+        <div class="timeline" id="timeline">
+          <div class="tl-line"><i id="tlFill"></i></div>
+
+          <article class="tl-item reveal">
+            <div class="tl-node now"></div>
+            <div class="glass tl-card tilt">
+              <div class="tl-top">
+                <span class="badge-now"><i></i> CURRENT</span>
+                <span class="mono tl-date">Present</span>
+              </div>
+              <h3>Software Developer</h3>
+              <p class="tl-org">Sheeraj Codeworks Private Limited</p>
+              <ul>
+                <li>Building and maintaining web applications and software solutions for real clients.</li>
+                <li>Writing clean, maintainable code with HTML, CSS, JavaScript and Python.</li>
+                <li>Working with the team across the whole cycle, from idea and design to development, testing and shipping.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tl-item reveal">
+            <div class="tl-node"></div>
+            <div class="glass tl-card tilt">
+              <div class="tl-top">
+                <span class="mono tl-chip">TRAINING</span>
+                <span class="mono tl-date">24 Jun — 24 Oct 2025</span>
+              </div>
+              <h3>Data Analyst Trainee</h3>
+              <p class="tl-org">American India Foundation</p>
+              <ul>
+                <li>Completed a 4-month training covering Python, Excel and data visualization.</li>
+                <li>Developed an interactive dashboard on India Census 2011 data.</li>
+                <li>Strengthened analytical, technical and problem-solving skills for a career in data analytics.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tl-item reveal">
+            <div class="tl-node"></div>
+            <div class="glass tl-card tilt">
+              <div class="tl-top">
+                <span class="mono tl-chip">INTERNSHIP</span>
+                <span class="mono tl-date">24 Jun — 24 Aug 2024</span>
+              </div>
+              <h3>Python Developer Intern</h3>
+              <p class="tl-org">InternPe</p>
+              <ul>
+                <li>Developed a digital clock application using Python, demonstrating strong proficiency in programming and time-management functions.</li>
+                <li>Created an interactive Tic Tac Toe game and Snake game using Python and Tkinter. Built the game window, snake movement, food generation and collision detection.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 PROJECTS (horizontal pinned) ===== -->
+    <section id="projects" class="section projects" data-shape="4" data-scene="04" data-name="THE WORK">
+      <div class="h-pin">
+        <div class="container">
+          <header class="chapter chapter-row">
+            <div>
+              <span class="chapter-no mono">CHAPTER 04</span>
+              <h2 class="chapter-title scramble" data-text="The Work">The Work</h2>
+            </div>
+            <p class="chapter-sub mono h-hint">SCROLL → THE REEL MOVES SIDEWAYS</p>
+          </header>
+        </div>
+        <div class="h-track" id="hTrack">
+
+          <article class="p-card tilt" style="--a:#c8ff3d;--b:#2ef2c9">
+            <div class="p-glare"></div>
+            <div class="p-top"><span class="p-no mono">01</span><span class="p-type mono">AI · NLP</span></div>
+            <div class="p-visual"><div class="p-ico">📄</div><div class="p-rings"></div></div>
+            <h3>AI-Powered Resume Screening System</h3>
+            <p>Automates recruitment by analyzing resumes, extracting key information and predicting the most suitable job category using machine learning and NLP, all within seconds.</p>
+            <div class="chips sm"><span>Python</span><span>Flask</span><span>ML</span><span>NLP</span><span>HTML</span><span>CSS</span></div>
+          </article>
+
+          <article class="p-card tilt" style="--a:#b48cff;--b:#c8ff3d">
+            <div class="p-glare"></div>
+            <div class="p-top"><span class="p-no mono">02</span><span class="p-type mono">VOICE AI</span></div>
+            <div class="p-visual"><div class="wave-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <h3>AI Voice Call Agent for Customer Care</h3>
+            <p>An AI voice agent for customer support. It understands speech in real time and replies in a natural voice, across multiple domains.</p>
+            <div class="chips sm"><span>Deepgram</span><span>Ollama</span><span>ElevenLabs</span><span>Python</span></div>
+          </article>
+
+          <article class="p-card tilt" style="--a:#2ef2c9;--b:#3ddc97">
+            <div class="p-glare"></div>
+            <div class="p-top"><span class="p-no mono">03</span><span class="p-type mono">RECSYS</span></div>
+            <div class="p-visual"><div class="p-ico">📚</div><div class="p-rings"></div></div>
+            <h3>Book / Movie Recommendation System</h3>
+            <p>Collaborative filtering that recommends books and movies based on user preferences and reading history, served through a Streamlit web app.</p>
+            <div class="chips sm"><span>Python</span><span>Streamlit</span><span>Pandas</span><span>Collaborative Filtering</span></div>
+            <a class="p-link" href="https://github.com/Nehaa324/BOOK-RECOMMENDER" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+
+          <article class="p-card tilt" style="--a:#2ef2c9;--b:#b48cff">
+            <div class="p-glare"></div>
+            <div class="p-top"><span class="p-no mono">04</span><span class="p-type mono">GAME AI</span></div>
+            <div class="p-visual"><div class="mini-ttt"><i>X</i><i>O</i><i></i><i></i><i>X</i><i>O</i><i>O</i><i></i><i>X</i></div></div>
+            <h3>Tic Tac Toe AI (Minimax)</h3>
+            <p>Play against an AI that thinks several moves ahead using the Minimax algorithm, with a polished Pygame interface and instant replay.</p>
+            <div class="chips sm"><span>Python</span><span>Pygame</span><span>Minimax</span></div>
+            <div class="p-actions">
+              <a class="p-link" href="https://github.com/Nehaa324/TIC-TAC-TOE-AI-GAME" target="_blank" rel="noopener">Repository ↗</a>
+              <a class="p-link hot" href="#arcade">Play it live ↓</a>
+            </div>
+          </article>
+
+          <article class="p-card tilt" style="--a:#3ddc97;--b:#2ef2c9">
+            <div class="p-glare"></div>
+            <div class="p-top"><span class="p-no mono">05</span><span class="p-type mono">CHATBOT</span></div>
+            <div class="p-visual"><div class="chat-bubbles"><span>hi! 👋</span><span class="me">who is neha?</span><span>a developer ✨</span></div></div>
+            <h3>Simple Rule-Based Chatbot</h3>
+            <p>A chatbot that answers from predefined rules and keywords. It's easy to customize and easy to extend. The terminal on this site runs on the same idea.</p>
+            <div class="chips sm"><span>Python</span><span>Rule Engine</span></div>
+            <div class="p-actions">
+              <a class="p-link" href="https://github.com/Nehaa324/SIMPLE-RULE-BASED-CHATBOT" target="_blank" rel="noopener">Repository ↗</a>
+              <button class="p-link hot" data-open-term>Talk to it ⌘K</button>
+            </div>
+          </article>
+
+          <article class="p-card tilt" style="--a:#b48cff;--b:#2ef2c9">
+            <div class="p-glare"></div>
+            <div class="p-top"><span class="p-no mono">06</span><span class="p-type mono">WEB · IN PROGRESS</span></div>
+            <div class="p-visual"><div class="p-ico react">⚛</div><div class="p-rings"></div></div>
+            <h3>React Blog</h3>
+            <p>A modern blogging platform built with React. This is the newest repository on my GitHub and work is still in progress.</p>
+            <div class="chips sm"><span>React</span><span>JavaScript</span><span>CSS</span></div>
+            <a class="p-link" href="https://github.com/nehagahlot456/react-blog" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+
+          <article class="p-card tilt" style="--a:#c8ff3d;--b:#b48cff">
+            <div class="p-glare"></div>
+            <div class="p-top"><span class="p-no mono">07</span><span class="p-type mono">DESKTOP APPS</span></div>
+            <div class="p-visual"><div class="clock" id="miniClock">00:00:00</div></div>
+            <h3>Digital Clock, Snake &amp; Tic Tac Toe</h3>
+            <p>Built during my InternPe internship: a live digital clock plus Snake and Tic Tac Toe with Tkinter, including movement logic, food generation and collision detection.</p>
+            <div class="chips sm"><span>Python</span><span>Tkinter</span><span>GUI</span></div>
+          </article>
+
+          <div class="p-end">
+            <p class="mono">MORE ON</p>
+            <a href="https://github.com/nehagahlot456" target="_blank" rel="noopener" class="p-end-link magnetic">github.com/<br/>nehagahlot456 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 ARCADE ===== -->
+    <section id="arcade" class="section" data-shape="5" data-scene="05" data-name="THE CHALLENGE">
+      <div class="container">
+        <header class="chapter">
+          <span class="chapter-no mono">CHAPTER 05</span>
+          <h2 class="chapter-title scramble" data-text="Beat My AI">Beat My AI</h2>
+          <p class="chapter-sub">A live port of my Minimax Tic Tac Toe project. You are <b class="x">X</b>. Spoiler: the best you can get is a draw.</p>
+        </header>
+        <div class="arcade">
+          <div class="board-wrap">
+            <div class="board" id="board" role="grid" aria-label="Tic tac toe board"></div>
+          </div>
+          <aside class="glass arcade-side">
+            <p class="mono arcade-status" id="gameStatus">Your move, human.</p>
+            <div class="scores">
+              <div><b id="sYou">0</b><span>You</span></div>
+              <div><b id="sDraw">0</b><span>Draw</span></div>
+              <div><b id="sAI">0</b><span>AI</span></div>
+            </div>
+            <button class="btn btn-primary magnetic" id="resetGame"><span>New round</span><i>↻</i></button>
+            <p class="arcade-note mono">ALGORITHM: MINIMAX · DEPTH-WEIGHTED<br/>POSITIONS EVALUATED: <span id="evalCount">0</span></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 06 COMMITS ===== -->
+    <section id="commits" class="section" data-shape="6" data-scene="06" data-name="THE COMMIT LOG">
+      <div class="container">
+        <header class="chapter">
+          <span class="chapter-no mono">CHAPTER 06</span>
+          <h2 class="chapter-title scramble" data-text="The Commit Log">The Commit Log</h2>
+          <p class="chapter-sub">My real commit history from GitHub, drawn as a git graph. Hover a node to read the commit.</p>
+        </header>
+
+        <div class="commit-stats">
+          <div class="glass cstat reveal"><b data-count="24">0</b><span>Total commits</span></div>
+          <div class="glass cstat reveal"><b data-count="5">0</b><span>Repositories</span></div>
+          <div class="glass cstat reveal"><b data-count="17">0</b><span>Commits on Book Recommender</span></div>
+          <div class="glass cstat reveal"><b>Python</b><span>Top language</span></div>
+        </div>
+
+        <div class="glass graph-card reveal">
+          <div class="graph-head mono"><span>git log --graph --all</span><span class="graph-legend" id="legend"></span></div>
+          <div class="graph-scroll"><svg id="gitGraph" viewBox="0 0 1100 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Git graph of commits"></svg></div>
+          <div class="graph-tip mono" id="graphTip"></div>
+        </div>
+
+        <div class="glass terminal-log reveal">
+          <div class="tlog-bar">
+            <i></i><i></i><i></i>
+            <span class="mono">~/github $ git log --oneline</span>
+          </div>
+          <div class="tlog-filters" id="logFilters"></div>
+          <div class="tlog-body mono" id="gitLog"></div>
+        </div>
+        <p class="gh-now mono reveal">→ Now committing at <a href="https://github.com/nehagahlot456" target="_blank" rel="noopener">github.com/nehagahlot456</a></p>
+      </div>
+    </section>
+
+    <!-- ===== 07 CERTS ===== -->
+    <section id="certs" class="section" data-shape="7" data-scene="07" data-name="THE CREDENTIALS">
+      <div class="container">
+        <header class="chapter">
+          <span class="chapter-no mono">CHAPTER 07</span>
+          <h2 class="chapter-title scramble" data-text="The Credentials">The Credentials</h2>
+          <p class="chapter-sub">Move your cursor over the card. It's holographic.</p>
+        </header>
+        <div class="cert-stage">
+          <article class="holo" id="holo">
+            <div class="holo-shine"></div>
+            <div class="holo-inner">
+              <div class="holo-top">
+                <span class="mono">CERTIFICATE · JOB SIMULATION</span>
+                <span class="holo-seal">✦</span>
+              </div>
+              <h3>Deloitte Australia<br/><span>Data Analytics</span></h3>
+              <p class="mono holo-meta">Forage · 28 January 2026</p>
+              <ul>
+                <li>Completed a Deloitte job simulation involving data analysis and forensic technology</li>
+                <li>Created a data dashboard using Tableau</li>
+                <li>Used Excel to classify data and draw business conclusions</li>
+              </ul>
+              <div class="holo-foot mono"><span>NEHA GAHLOT</span><span>VERIFIED ✓</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 08 CONTACT ===== -->
+    <section id="contact" class="section contact" data-shape="8" data-scene="08" data-name="THE FINALE">
+      <div class="container">
+        <header class="chapter center">
+          <span class="chapter-no mono">CHAPTER 08 · THE FINALE</span>
+          <h2 class="contact-title"><span>Let's build</span><span class="grad">something iconic.</span></h2>
+        </header>
+        <div class="contact-actions reveal">
+          <button class="btn btn-primary btn-xl magnetic" id="copyEmail"><span>nehagahlot204@gmail.com</span><i>⧉</i></button>
+        </div>
+        <div class="socials reveal">
+          <a href="mailto:nehagahlot204@gmail.com" class="social magnetic"><span class="mono">EMAIL</span><b>Write to me</b></a>
+          <a href="tel:+919899210993" class="social magnetic"><span class="mono">PHONE</span><b>+91 98992 10993</b></a>
+          <a href="https://www.linkedin.com/in/neha-gahlot-8aa0ba314" target="_blank" rel="noopener" class="social magnetic"><span class="mono">LINKEDIN</span><b>neha-gahlot ↗</b></a>
+          <a href="https://github.com/nehagahlot456" target="_blank" rel="noopener" class="social magnetic"><span class="mono">GITHUB</span><b>nehagahlot456 ↗</b></a>
+        </div>
+      </div>
+
+      <!-- End credits -->
+      <div class="credits" aria-label="Credits">
+        <div class="credits-roll">
+          <p><span>Starring</span>Neha Gahlot</p>
+          <p><span>Role</span>Software Developer</p>
+          <p><span>Studio</span>Sheeraj Codeworks Pvt. Ltd.</p>
+          <p><span>Written in</span>HTML · CSS · JavaScript</p>
+          <p><span>Visual effects</span>Three.js · GSAP · WebGL</p>
+          <p><span>AI consultant</span>Minimax Algorithm</p>
+          <p><span>Special thanks</span>You, for watching till the end</p>
+          <p class="fin">FIN.</p>
+        </div>
+      </div>
+      <footer class="footer mono">
+        <span>© <span id="year">2026</span> Neha Gahlot</span>
+        <span>Directed &amp; Developed by Neha</span>
+        <a href="#hero">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ============ TERMINAL (NehaOS) ============ -->
+  <div class="term" id="term" aria-hidden="true">
+    <div class="term-win" role="dialog" aria-label="NehaOS terminal">
+      <div class="term-bar">
+        <i class="r" id="closeTerm"></i><i class="y"></i><i class="g"></i>
+        <span class="mono">neha@portfolio: ~ — NehaOS v2.6</span>
+      </div>
+      <div class="term-out mono" id="termOut"></div>
+      <form class="term-in mono" id="termForm" autocomplete="off">
+        <span class="prompt">neha@portfolio:~$</span>
+        <input id="termInput" type="text" spellcheck="false" aria-label="Terminal input" />
+      </form>
+    </div>
+  </div>
+
+  <div class="toast mono" id="toast"></div>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
